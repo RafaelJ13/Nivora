@@ -326,9 +326,34 @@ Start with a small, useful product and evolve it based on real needs.
 
 > **See your money clearly. Make better decisions.**
 
+## 🏗️ Architecture Decisions
+
+- **Money is stored as integer cents (BIGINT)** — never floats — so balances and
+  totals are exact and rounding errors cannot accumulate.
+- **Ownership-scoped data access**: every account, category and transaction is
+  tied to a `user_id`, and queries are scoped to the authenticated user.
+- **Global CSRF protection** is enabled for all state-changing requests.
+- **Framework security updates are applied promptly**: the project runs
+  CodeIgniter 4.7.7, including the December 2026 security fixes.
+- **Backend-first MVC**: server-rendered views with a structured CodeIgniter 4
+  codebase, keeping the domain logic in models and services rather than views.
+
+## 🧪 Testing
+
+Run the test suite with PHPUnit:
+
+```sh
+vendor/bin/phpunit
+```
+
 ## 📸 Project Status
 
 The Nivora MVP is complete and covers authentication, accounts, categories, transactions, and the financial overview needed for everyday tracking.
+
+The project is currently in a hardening phase: a full code audit (correctness,
+security and test coverage) was completed in December 2026 and the findings are
+tracked openly in the [issues](../../issues). Fixes are being landed
+incrementally, with financial-correctness issues first.
 
 ## 📄 License
 
